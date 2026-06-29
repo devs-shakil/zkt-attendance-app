@@ -1,0 +1,4 @@
+# .gitkeep - Placeholder to keep the icons directory in version control.
+# Replace with actual icon files:
+#   app_icon.png   (1024x1024)
+#   tray_icon.ico  (32x32, for Windows system tray)
