@@ -2,13 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/device_config.dart';
 import '../services/settings_service.dart';
 
-final settingsProvider = StateNotifierProvider<SettingsNotifier, DeviceConfig>((ref) {
-  return SettingsNotifier();
-});
+final settingsProvider = NotifierProvider<SettingsNotifier, DeviceConfig>(SettingsNotifier.new);
 
-class SettingsNotifier extends StateNotifier<DeviceConfig> {
-  SettingsNotifier() : super(const DeviceConfig()) {
+class SettingsNotifier extends Notifier<DeviceConfig> {
+  @override
+  DeviceConfig build() {
     _load();
+    return const DeviceConfig();
   }
 
   Future<void> _load() async {

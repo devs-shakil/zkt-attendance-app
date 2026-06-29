@@ -52,15 +52,13 @@ class DeviceState {
   }
 }
 
-final deviceProvider = StateNotifierProvider<DeviceNotifier, DeviceState>((ref) {
-  return DeviceNotifier(ref);
-});
+final deviceProvider = NotifierProvider<DeviceNotifier, DeviceState>(DeviceNotifier.new);
 
-class DeviceNotifier extends StateNotifier<DeviceState> {
-  final Ref _ref;
-
-  DeviceNotifier(this._ref) : super(const DeviceState()) {
+class DeviceNotifier extends Notifier<DeviceState> {
+  @override
+  DeviceState build() {
     _loadCached();
+    return const DeviceState();
   }
 
   Future<void> _loadCached() async {
@@ -85,7 +83,7 @@ class DeviceNotifier extends StateNotifier<DeviceState> {
     final log = Logger();
 
     try {
-      final config = _ref.read(settingsProvider);
+      final config = ref.read(settingsProvider);
       log.info('=== Attendance sync started ===');
 
       final zk = ZkTecoService(

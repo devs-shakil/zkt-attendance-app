@@ -44,7 +44,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _pickExportDir() async {
-    final result = await FilePicker.platform.pickDirectory();
+    final result = await FilePicker.getDirectoryPath();
     if (result != null) {
       await SettingsService.setExportDir(result);
       setState(() => _exportDir = result);

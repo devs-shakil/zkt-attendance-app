@@ -37,15 +37,13 @@ class ExportState {
   }
 }
 
-final exportProvider = StateNotifierProvider<ExportNotifier, ExportState>((ref) {
-  return ExportNotifier(ref);
-});
+final exportProvider = NotifierProvider<ExportNotifier, ExportState>(ExportNotifier.new);
 
-class ExportNotifier extends StateNotifier<ExportState> {
-  final Ref _ref;
-
-  ExportNotifier(this._ref) : super(const ExportState()) {
+class ExportNotifier extends Notifier<ExportState> {
+  @override
+  ExportState build() {
     _loadHistory();
+    return const ExportState();
   }
 
   Future<void> _loadHistory() async {
@@ -60,7 +58,7 @@ class ExportNotifier extends StateNotifier<ExportState> {
     final log = Logger();
 
     try {
-      final deviceState = _ref.read(deviceProvider);
+      final deviceState = ref.read(deviceProvider);
       final exportDir = await SettingsService.getExportDir();
       final data = records ?? deviceState.records;
 

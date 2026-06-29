@@ -2,9 +2,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/attendance_record.dart';
 import 'device_provider.dart';
 
-final dateRangeFilterProvider = StateProvider<({DateTime start, DateTime end})?>((ref) => null);
+class DateRangeFilter extends Notifier<({DateTime start, DateTime end})?> {
+  @override
+  ({DateTime start, DateTime end})? build() => null;
+}
 
-final searchQueryProvider = StateProvider<String>((ref) => '');
+class SearchQuery extends Notifier<String> {
+  @override
+  String build() => '';
+}
+
+final dateRangeFilterProvider = NotifierProvider<DateRangeFilter, ({DateTime start, DateTime end})?>(DateRangeFilter.new);
+
+final searchQueryProvider = NotifierProvider<SearchQuery, String>(SearchQuery.new);
 
 final filteredRecordsProvider = Provider<List<AttendanceRecord>>((ref) {
   final deviceState = ref.watch(deviceProvider);
